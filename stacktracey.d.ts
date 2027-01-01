@@ -8,7 +8,8 @@ declare class StackTracey {
 
     shortenPath (relativePath: string): string
     relativePath (fullPath: string): string
-    isThirdParty (relativePath: string): boolean
+    isThirdParty (relativePath: string, externalDomain?: undefined): boolean
+    isThirdParty (relativePath: string, externalDomain?: string): boolean | string
 
     rawParse (str: string): StackTracey.Entry[]
 
@@ -71,6 +72,7 @@ declare namespace StackTracey {
         fileShort:    string
         fileName:     string
         thirdParty:   boolean
+        externalDomain?: string
     
         hide?:       boolean
         sourceLine?: string
